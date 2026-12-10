@@ -1,30 +1,46 @@
 
-from extractor import extract_coordinates
+from .extractor import extract_coordinates
 
 
 def main():
     text = """
-    GPS: 59.93428, 30.33510
-    GPS: -33.8688, 151.2093
+    Координаты GPS:
+    59.93428, 30.33510
+    -33.8688, 151.2093
 
-    SK-42: X: 6182129.2 Y: 7413520.8
-    SK-42: X=6182129.2, Y=7413520.8
+    Координаты СК-42:
+    X: 6182129.2 Y: 7413520.8
+    X=6182129.2, Y=7413520.8
 
-    GPS DMS: 55°45'14.5"N 37°37'21.0"E
-    GPS DMS: 48°51'24.0"N 2°21'08.0"E
+    GPS в формате градусов, минут и секунд:
+    55°45'14.5"N 37°37'21.0"E
+    48°51'24.0"N 2°21'08.0"E
 
-    GSK-2011: 55°45'14.5" с.ш. 37°37'21.0" в.д. 25.7 м
+    Координаты ГСК-2011:
+    55°45'14.5" с.ш. 37°37'21.0" в.д. 25.7 м
 
-    GSK-2011 XYZ: X: 6182129.2 Y: 7413520.8 Z: 25.7
+    Координаты ГСК-2011 XYZ:
+    X: 6182129.2 Y: 7413520.8 Z: 25.7
 
-    MGRS: 37U CQ 12345 67890
-    MGRS: 38T KM 1234 5678
+    Координаты MGRS:
+    37U CQ 12345 67890
+    38T KM 1234 5678
     """
 
     results = extract_coordinates(text)
 
-    for result in results:
-        print(result)
+    if not results:
+        print("Координаты не найдены.")
+        return
+
+    print("Найденные координаты:")
+
+    for number, result in enumerate(results, start=1):
+        print(
+            f"{number}. "
+            f"{result['type']}: "
+            f"{result['coordinates']}"
+        )
 
 
 if __name__ == "__main__":

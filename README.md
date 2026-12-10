@@ -1,26 +1,64 @@
 
 # Coordinate Extractor
 
-A Python application for extracting geographic coordinates from text using regular expressions.
+Программа для поиска и извлечения координат из текстовых данных с использованием регулярных выражений.
 
-## Supported formats
+## Поддерживаемые системы координат
 
-- GPS (decimal degrees)
+- GPS — координаты в десятичном формате.
+- GPS DMS — координаты в градусах, минутах и секундах.
+- СК-42 — координаты с обозначениями X и Y.
+- ГСК-2011 — географическая запись с указанием полушарий.
+- ГСК-2011 XYZ — пространственные координаты X, Y и Z.
+- MGRS — координаты в буквенно-цифровом формате.
 
-## Requirements
+## Структура проекта
 
-- Python 3.10+
-
-## Usage
-
-Run the application:
-
-```bash
-python src/main.py
+```text
+CoordinateExtractor/
+├── src/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── extractor.py
+│   └── patterns.py
+├── tests/
+│   ├── __init__.py
+│   └── test_extractor.py
+├── README.md
+└── .gitignore
 ```
 
-Run tests:
+## Требования
+
+- Python 3.10 или выше.
+- pytest для запуска тестов.
+
+## Запуск программы
+
+Из корневой директории проекта:
 
 ```bash
-python -m pytest
+python -m src.main
 ```
+
+## Запуск тестов
+
+Установить pytest:
+
+```bash
+pip install pytest
+```
+
+Запустить тесты:
+
+```bash
+python -m pytest -v
+```
+
+## Принцип работы
+
+Для каждого поддерживаемого формата определено регулярное выражение.
+
+Функция `extract_coordinates()` последовательно ищет совпадения в исходном тексте, определяет тип координат и возвращает список найденных значений.
+
+Результаты сортируются по позиции появления в исходном тексте.
